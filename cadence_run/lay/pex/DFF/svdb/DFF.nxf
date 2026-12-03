@@ -1,0 +1,28 @@
+# SVDB: Net Cross Reference (nxf) (File format 1)
+# SVDB: Layout Primary DFF
+# SVDB: Rules -0 pex.svrf Thu Nov 26 16:40:04 2026
+# SVDB: GDSII -0 (none) (none)
+# SVDB: SNL -0 (none) (none)
+# SVDB: 
+# SVDB: 
+# SVDB: 
+# SVDB: 
+# SVDB: End of header.
+% DFF 6 DFF 4
+4 vdd! 4 vdd!
+12 gnd! 12 gnd!
+20 Q 32 Q
+25 QB 37 QB
+31 CLK 20 CLK
+38 D 27 D
+43 3 461 XG1/n0
+48 6 49 N2
+53 2 61 N1
+58 7 55 N4
+63 5 451 XG2/n0
+68 8 441 XG4/n0
+73 11 43 N3
+79 9 473 XG3/n0
+84 10 471 XG3/n1
+90 13 431 XG5/n0
+96 14 421 XG6/n0

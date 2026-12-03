@@ -1,0 +1,27 @@
+OK
+VERSION          2
+TIME_NUMBER 2223828985
+LAYER_COUNT         21
+VIACOR_COUNT          0
+FIELD_NAMES drc_layer_nb layer_name
+         6 aVI2
+        93 ntubNotRes
+       135 ptubs
+       217 nwTermInt3
+       232 nsd
+       237 nTubTie
+       238 pTubTie
+       265 ntubiNotRes
+       277 poly1NoRes
+       287 p2Cnt
+       289 p1Cnt
+       292 paaCnt
+       293 naaCnt
+       323 poly2NoRes
+       334 m1NoRes
+       339 m2NoRes
+       344 m3NoRes
+       408 psd
+       746 polySubShld
+       750 p2p1Shld
+       957 VIA

@@ -1,0 +1,11 @@
+CHECK cycle0 D=0 expected=01 got=01 PASS
+CHECK cycle1 D=1 expected=10 got=10 PASS
+CHECK cycle2 D=1 expected=10 got=10 PASS
+CHECK cycle3 D=0 expected=01 got=01 PASS
+CHECK cycle4 D=1 expected=10 got=10 PASS
+CHECK cycle5 D=0 expected=01 got=01 PASS
+CHECK cycle6 D=0 expected=01 got=01 PASS
+CHECK cycle7 D=1 expected=10 got=10 PASS
+CHECK cycle8 D=1 expected=10 got=10 PASS
+CHECK cycle9 D=0 expected=01 got=01 PASS
+RESULT post-layout DFF checks=10 failed=0 PASS

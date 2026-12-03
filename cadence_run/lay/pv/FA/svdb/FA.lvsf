@@ -1,0 +1,9 @@
+# Automagically generated file: Please do not edit!
+lvs_LvsOutFile RUNDIR /home/s/srivastava1/cda4213_final/lay/pv/FA
+lvs_LvsfVersion 2
+lvs_LvsInputSummary {0 2 0}
+lvs_LvsComparisonSummary {3 0 0 0}
+lvs_LvsOutFile LVS_REPORT lvs.rep
+lvs_LvsOutFile SOURCE_NETLIST /home/s/srivastava1/cda4213_final/cdl/MULT14.cdl
+lvs_LvsOutFile RULES_FILE lvs.svrf
+lvs_LvsRunTimes 1795829432 1795829432

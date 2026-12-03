@@ -1,0 +1,64 @@
+WARNING: HOST <sccompute5.rc.usf.edu> DOES NOT APPEAR TO BE A CADENCE SUPPORTED LINUX CONFIGURATION.
+         For More Info,  Please Run '<cdsroot>/tools.lnx86/bin/checkSysConf' <productId>.
+
+*WARNING* file /home/s/srivastava1/CDS.log File is already locked by some other process.
+*WARNING* file /home/s/srivastava1/CDS.log.1 File is already locked by some other process.
+*WARNING* file /home/s/srivastava1/CDS.log.2 File is already locked by some other process.
+*WARNING* file /home/s/srivastava1/CDS.log.3 File is already locked by some other process.
+*WARNING* file /home/s/srivastava1/CDS.log.4 File is already locked by some other process.
+*WARNING* file /home/s/srivastava1/CDS.log.5 File is already locked by some other process.
+*WARNING* file /home/s/srivastava1/CDS.log.6 File is already locked by some other process.
+*WARNING* file /home/s/srivastava1/CDS.log.7 File is already locked by some other process.
+COPYRIGHT © 1992-2015  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
+          © 1992-2015  UNIX SYSTEMS Laboratories INC.,
+                         Reproduced with permission.
+
+This Cadence Design Systems program and online documentation are
+proprietary/confidential information and may be disclosed/used only
+as authorized in a license agreement controlling such use and disclosure.
+
+          RESTRICTED RIGHTS NOTICE (SHORT FORM)
+Use/reproduction/disclosure is subject to restriction
+set forth at FAR 1252.227-19 or its equivalent.
+Loading geView.cxt 
+Loading menuBuilder.cxt 
+Loading schView.cxt 
+Loading selectSv.cxt 
+Loading LVS.cxt 
+Loading layerProc.cxt 
+Loading pte2.cxt 
+Loading xlUI.cxt 
+Loading auCore.cxt 
+Loading vhdl.cxt 
+Loading seismic.cxt 
+Loading ci.cxt 
+Loading ams.cxt 
+Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.06s.
+Loading dal.cxt 
+Loading awv.cxt 
+Loading oasis.cxt 
+*WARNING* (icLic-3) Could not get license Analog_Design_Environment_L
+*WARNING* (icLic-21) License Analog_Design_Environment_L ("95200") is not available to run ADE L.
+Trying to check out the license Analog_Design_Environment_XL ("95210") instead.
+*WARNING* (icLic-3) Could not get license Analog_Design_Environment_XL
+*WARNING* (icLic-21) License Analog_Design_Environment_XL ("95210") is not available to run ADE L.
+Trying to check out the license Analog_Design_Environment_GXL ("95220") instead.
+*WARNING* (icLic-4) Could not get token capability Analog_Design_Environment_GXL
+*WARNING* (icLic-22) License Analog_Design_Environment_GXL ("95220") is not available to run ADE L.
+Loading analog.cxt 
+Loading asimenv.cxt 
+Loading spectrei.cxt 
+Loading devCheck.cxt 
+Loading relXpert.cxt 
+Loading viva.cxt 
+CHECK 16383x8193=134225919 expected=1000000000000001111111111111 got=1000000000000001111111111111 PASS
+CHECK 8193x16383=134225919 expected=1000000000000001111111111111 got=1000000000000001111111111111 PASS
+CHECK 16383x16383=268402689 expected=1111111111111000000000000001 got=1111111111111000000000000001 PASS
+CHECK 11592x1042=12078864 expected=0000101110000100111100010000 got=0000101110000100111100010000 PASS
+RESULT post-layout MULT14_wc_T30 checks=4 failed=0 PASS
+SETTLE 16383x8193 15.36 ns
+SETTLE 8193x16383 22.86 ns
+SETTLE 16383x16383 13.70 ns
+SETTLE 11592x1042 13.63 ns
+
+Loading lce.cxt 

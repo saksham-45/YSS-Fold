@@ -1,0 +1,9 @@
+# Automagically generated file: Please do not edit!
+lvs_ExtfVersion 3
+lvs_ExtRunTimes 1795829450 1795829451
+lvs_ExtOutFile RUNDIR /home/s/srivastava1/cda4213_final/lay/pv/MULT14
+lvs_ExtOutFile RULES_FILE lvs.svrf
+lvs_ExtInfoExtSummary {0 0 0 0 0 0 0 0 0 0 0}
+lvs_ExtInfoDfmSummary {0}
+lvs_ExtOutFile LAYOUT_NETLIST extracted.sp
+lvs_ExtOutFile EXTRACTION_REPORT lvs.rep.ext

@@ -1,0 +1,4 @@
+DEFINE basic $IC_HOME/tools/dfII/etc/cdslib/basic
+DEFINE analogLib $IC_HOME/tools/dfII/etc/cdslib/artist/analogLib
+DEFINE c5 /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/libs/c5/c5
+DEFINE yssfold ./yssfold

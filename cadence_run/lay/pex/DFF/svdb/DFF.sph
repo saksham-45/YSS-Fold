@@ -1,0 +1,29 @@
+# SVDB: Source Placement Hierarchy (sph) (File format 1)
+# SVDB: Layout Primary DFF
+# SVDB: Rules -0 pex.svrf Thu Nov 26 16:40:04 2026
+# SVDB: GDSII -0 (none) (none)
+# SVDB: SNL -0 (none) (none)
+# SVDB: 
+# SVDB: 
+# SVDB: 
+# SVDB: 
+# SVDB: End of header.
+% NAND2 3
+MMPB  MP  4
+MMPA  MP  4
+MMn1B  MN  4
+MMn0A  MN  4
+% NAND3 4
+MMPC  MP  4
+MMPB  MP  4
+MMPA  MP  4
+MMn2C  MN  4
+MMn1B  MN  4
+MMn0A  MN  4
+% DFF 4
+XG6  NAND2  3
+XG5  NAND2  3
+XG4  NAND2  3
+XG2  NAND2  3
+XG1  NAND2  3
+XG3  NAND3  4

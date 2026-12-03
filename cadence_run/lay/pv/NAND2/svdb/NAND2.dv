@@ -1,0 +1,13 @@
+# CALIBRE-LVS DISCREPANCY VIEWER TCL FILE 
+# FILE: svdb/NAND2.dv
+dv_start matched                                  
+dv_global
+dv_discrep 1 {Warning: Ignored statement}
+dv_discrep_line {*.MEGA at line 19 in file "/home/s/srivastava1/cda4213_final/cdl/MULT14.cdl" not applied to earlier global-scope .PARAM statements}
+dv_discrep_line {}
+dv_discrep 2 {Warning: Ignored statement}
+dv_discrep_line {*.MEGA at line 19 in file "/home/s/srivastava1/cda4213_final/cdl/MULT14.cdl" not applied to earlier global-scope .OPTION (or equivalent) statements}
+dv_discrep_line {}
+dv_cell {NAND2} {NAND2} matched
+dv_obj_count -transformed_nets {5 5} -transformed_inst {1 1} -transformed_port {5 5}
+dv_end

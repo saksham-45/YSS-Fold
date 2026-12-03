@@ -1,0 +1,9 @@
+%	MULT14	MULT14
+vdd!	vdd!	0	x 0 0
+gnd!	gnd!	0	x 0 0
+P_OUT	P_OUT	0	x 0 0
+CLK	CLK	0	x 0 0
+X_IN	X_IN	0	x 0 0
+Y_IN	Y_IN	0	x 0 0
+TEST	TEST	0	x 0 0
+LOAD	LOAD	0	x 0 0

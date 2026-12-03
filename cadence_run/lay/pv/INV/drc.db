@@ -1,0 +1,10 @@
+INV 1000
+DENSITY_RDBS
+0 0 1 Nov 27 20:29:47 2026
+cupmbb_DENSITY.db 0
+NET_AREA_RATIO_RDBS
+0 0 4 Nov 27 20:29:47 2026
+M1OnExtM1Net_EC_M1_To_M1IoMrk_net.db 0
+M1OnExtM2Net_EC_M1_To_M2IoMrk_net.db 0
+M1OnExtM3Net_EC_M1_To_M3IoMrk_net.db 0
+PadM1_0_EC_M1_To_Pad_net.db 0

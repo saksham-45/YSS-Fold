@@ -1,0 +1,373 @@
+
+Cadence (R) Virtuoso (R) Spectre (R) Circuit Simulator
+Version 15.1.0.801.isr17 64bit -- 19 Apr 2017
+Copyright (C) 1989-2017 Cadence Design Systems, Inc. All rights reserved
+        worldwide. Cadence, Virtuoso and Spectre are registered trademarks of
+        Cadence Design Systems, Inc. All others are the property of their
+        respective holders.
+
+Includes RSA BSAFE(R) Cryptographic or Security Protocol Software from RSA
+        Security, Inc.
+
+User: srivastava1   Host: sccompute0.rc.usf.edu   HostID: FA0A6D03   PID:
+        23429
+Memory  available: 49.8361 GB  physical: 67.2640 GB
+Linux   : Red Hat Enterprise Linux Server release 7.4 (Maipo)
+CPU Type: Intel(R) Xeon(R) CPU E5-2650 v4 @ 2.20GHz
+        Socket: Processors [Frequency]
+        0:       0 [2417.1],  2 [2498.2],  4 [2851.9],  6 [2210.7],  8
+        [2438.2]
+                10 [2511.7], 12 [2460.0], 14 [2703.9], 16 [2378.6], 18
+        [2501.2]
+                20 [2644.5], 22 [2663.9]
+        1:       1 [2624.0],  3 [2810.4],  5 [2779.3],  7 [2770.5],  9
+        [2500.0]
+                11 [2511.0], 13 [2571.7], 15 [2900.0], 17 [2900.3], 19
+        [2770.7]
+                21 [2898.1], 23 [2787.1]
+        
+System load averages (1min, 5min, 15min) : 17.4 %, 27.8 %, 34.0 %
+
+
+Simulating `post_MULT14_char_T24.scs' on sccompute0.rc.usf.edu at 8:03:49 PM,
+        Thur Nov 26, 2026 (process id: 23429).
+Current working directory: /home/s/srivastava1/cda4213_final
+Command line:
+    /apps/cadencetools/2017/MMSIM1510/tools.lnx86/bin/spectre -64 +aps  \
+        +mt=8 -format psfxl -raw post/MULT14_char_T24/psf  \
+        post_MULT14_char_T24.scs
+Reading file:  /home/s/srivastava1/cda4213_final/post_MULT14_char_T24.scs
+Reading file: 
+        /apps/cadencetools/2017/MMSIM1510/tools.lnx86/spectre/etc/configs/spectre.cfg
+Reading file: 
+        /apps/cadencetools/2017/MMSIM1510/tools.lnx86/spectre/etc/configs/mapsubckt.cfg
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/Default.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/bip/vpb20u.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/bip/vpb4u.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/cap/pipc.scs
+
+Warning from spectre in `pipc', during circuit read-in.
+    WARNING (SFE-2298):
+        "/shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/./cap/pipc.scs"
+        133: One conditional branch in inline subckt definition `pipc' does not
+        contain any inline components. The `inline' qualifier will therefore be
+        ignored if that branch is selected.
+
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/cap/pipcnm_model.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/cap/pipcnm.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/cap/pipcpm_model.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/cap/pipcpm.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/cap/pipcxw.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/dio/nppwd.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/dio/nwpsubd.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/dio/ppnwd.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/dio/schd.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/mos/enm.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/mos/enmi.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/mos/epm.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/mos/epmi.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/mos/epmlt.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/mos/enmxr_model.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/mos/enmxres_model.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/mos/epmxr_model.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/mos/epmxres_model.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/mos/enmxr.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/mos/epmxr.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/mos/lndm12t.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/mos/lndm12dt.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/mos/lndm20.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/mos/lndm20d.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/mos/lndm20dt.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/mos/lndm20t.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/mos/lpdm12t.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/mos/lpdm12dt.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/mos/lpdm20.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/mos/lpdm20d.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/mos/lpdm20dp2.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/mos/lpdm20dt.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/mos/lpdm20t.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/res/hipor.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/res/hiporxwnl.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/res/hiporxwbb.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/res/m1r.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/res/m2r.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/res/m3r.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/res/npor.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/res/nporxwnl.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/res/nporxwbb.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/res/nprpw.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/res/nprpwnl.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/res/nprpwbb.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/res/nwrsb.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/res/nwrsbnl.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/res/nwrsbbb.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/res/po2r.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/res/po2rxwnl.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/res/po2rxwbb.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/res/pprnw.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/res/pprnwnl.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/res/pprnwbb.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/var/anmv.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/var/apmv.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/mos.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/cap.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/res.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/dio.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/bip.scs
+Reading file: 
+        /shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/var.scs
+Reading file:  /home/s/srivastava1/cda4213_final/stim_MULT14_char_T24.scs
+Reading file:  /home/s/srivastava1/cda4213_final/lay/pex/MULT14/MULT14.pex.scs
+Time for NDB Parsing: CPU = 1.41318 s, elapsed = 5.11456 s.
+Time accumulated: CPU = 1.53814 s, elapsed = 5.11456 s.
+Peak resident memory used = 54.3 Mbytes.
+
+
+The CPU load for active processors is :
+        Spectre  0 (9.1 %)       2 (15.0 %)      4 (13.0 %)      6 (1.8 %)
+                 8 (1.8 %)      10 (3.1 %)      12 (2.0 %)      14 (2.7 %)
+                15 (100.0 %)    
+        Other   
+Reading link: 
+        /apps/cadencetools/2017/MMSIM1510/tools.lnx86/spectre/etc/ahdl/discipline.h
+Reading file: 
+        /apps/cadencetools/2017/MMSIM1510/tools.lnx86/spectre/etc/ahdl/disciplines.vams
+Reading link: 
+        /apps/cadencetools/2017/MMSIM1510/tools.lnx86/spectre/etc/ahdl/constants.h
+Reading file: 
+        /apps/cadencetools/2017/MMSIM1510/tools.lnx86/spectre/etc/ahdl/constants.vams
+
+Time for Elaboration: CPU = 767.537 ms, elapsed = 790.592 ms.
+Time accumulated: CPU = 2.30583 s, elapsed = 5.9053 s.
+Peak resident memory used = 98.7 Mbytes.
+
+Time for EDB Visiting: CPU = 392.552 ms, elapsed = 395.389 ms.
+Time accumulated: CPU = 2.69856 s, elapsed = 6.30087 s.
+Peak resident memory used = 141 Mbytes.
+
+
+Warning from spectre during initial setup.
+    WARNING (CMI-2432): mXXR13/XG3/MMPC: `A2' = 1.00815 is larger than 1. Set
+        A2 to 1 and A1 to 0.
+    WARNING (CMI-2432): mXA13_13/XFA/MMcpa1CI: `A2' = 1.00815 is larger than 1.
+        Set A2 to 1 and A1 to 0.
+    WARNING (CMI-2432): mXXR13/XG3/MMn1B: `A2' = 1.2 is larger than 1. Set A2
+        to 1 and A1 to 0.
+    WARNING (CMI-2426): mXXR13/XG3/MMn1B: `Cdsc' = -400e-06 is negative.
+    WARNING (CMI-2432): mXC1/MMP0: `A2' = 1.00815 is larger than 1. Set A2 to 1
+        and A1 to 0.
+    WARNING (CMI-2432): mXC1/MMN0: `A2' = 1.2 is larger than 1. Set A2 to 1 and
+        A1 to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2426): mXC1/MMN0: `Cdsc' = -400e-06 is negative.
+    WARNING (CMI-2426): mXA13_13/XG2/MMN0: `Cdsc' = -400e-06 is negative.
+    WARNING (CMI-2426): mXC2/MMn0A: `Cdsc' = -400e-06 is negative.
+
+Global user options:
+             reltol = 0.001
+            vabstol = 1e-06
+            iabstol = 1e-12
+               temp = 27
+               gmin = 1e-12
+               tnom = 27
+
+Scoped user options:
+
+Circuit inventory:
+              nodes 4469
+            bsim3v3 8924  
+          capacitor 25059 
+            vsource 7     
+
+Analysis and control statement inventory:
+               tran 1     
+
+Output statements:
+             .probe 0     
+           .measure 0     
+               save 1     
+
+
+Notice from spectre during initial setup.
+    0 resistors are shorted because of `rabsshort'
+    APS Enabled.
+    3 warnings suppressed.
+    Multithreading Enabled: 8 threads in the system with 24 available
+        processors.
+
+Time for parsing: CPU = 2.35734 s, elapsed = 2.38533 s.
+Time accumulated: CPU = 5.05609 s, elapsed = 8.68638 s.
+Peak resident memory used = 153 Mbytes.
+
+~~~~~~~~~~~~~~~~~~~~~~
+Pre-Simulation Summary
+~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~
+
+****************************************************
+Transient Analysis `tran': time = (0 s -> 41.304 us)
+****************************************************
+Trying `homotopy = gmin' for initial conditions.
+Trying `homotopy = source' for initial conditions.
+
+Notice from spectre during IC analysis, during transient analysis `tran'.
+    Bad pivoting is found during DC analysis. Option dc_pivot_check=yes is
+        recommended for possible improvement of convergence.
+
+DC simulation time: CPU = 22.0072 s, elapsed = 4.83955 s.
+
+Opening the PSFXL file post/MULT14_char_T24/psf/tran.tran.tran ...
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 41.304 us
+    step = 41.304 ns
+    maxstep = 826.08 ns
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+    rabsshort = 1 mOhm
+
+
+Output and IC/nodeset summary:
+                 save   34      (voltage)
+
+
+Notice from spectre at time = 23.4644 ns during transient analysis `tran'.
+    Found trapezoidal ringing on node XPR13/XG3/n1.
+Notice from spectre at time = 23.7322 ns during transient analysis `tran'.
+    Found trapezoidal ringing on node XPR13/XG3/n1.
+Notice from spectre at time = 23.8661 ns during transient analysis `tran'.
+    Found trapezoidal ringing on node XPR13/XG3/n1.
+Notice from spectre at time = 24 ns during transient analysis `tran'.
+    Found trapezoidal ringing on node XPR13/XG3/n1.
+Notice from spectre at time = 47.7733 ns during transient analysis `tran'.
+    Found trapezoidal ringing on node XPM0/XM3/n0.
+        Further occurrences of this notice will be suppressed (except in log
+        file).
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             502179
+
+Notice from spectre during transient analysis `tran'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Post-Transient Simulation Summary
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   -   Parasitics slow down simulation. To speed up, consider
+          add +postlayout on command line
+   -   To further speed up simulation, consider
+          add ++aps on command line
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+During simulation, the CPU load for active processors is :
+        Spectre  0 (23.3 %)      1 (49.0 %)      2 (12.5 %)      3 (25.5 %)
+                 4 (10.9 %)      5 (16.3 %)      6 (25.4 %)      7 (24.1 %)
+                 8 (22.9 %)      9 (19.7 %)     10 (26.6 %)     11 (19.1 %)
+                12 (29.5 %)     13 (31.2 %)     14 (31.1 %)     15 (25.5 %)
+                16 (28.2 %)     17 (24.1 %)     18 (32.0 %)     19 (24.3 %)
+                20 (33.4 %)     21 (32.7 %)     22 (28.4 %)     23 (25.6 %)
+        Other   
+Initial condition solution time: CPU = 22.0078 s, elapsed = 4.83996 s.
+Intrinsic tran analysis time:    CPU = 8.30832 ks, elapsed = 1.58885 ks.
+Total time required for tran analysis `tran': CPU = 8.33038 ks (2h 18m 50s),
+        elapsed = 1.59373 ks (26m  33.7s).
+Time accumulated: CPU = 8.33558 ks (2h 18m 56s), elapsed = 1.60347 ks (26m 
+        43.5s).
+Peak resident memory used = 240 Mbytes.
+
+
+Notice from spectre.
+    481 notices suppressed.
+
+
+Aggregate audit (8:30:33 PM, Thur Nov 26, 2026):
+Time used: CPU = 8.34 ks (2h 18m 56s), elapsed = 1.6 ks (26m  43.6s), util. =
+        520%.
+Time spent in licensing: elapsed = 91.8 ms.
+Peak memory used = 240 Mbytes.
+Simulation started at: 8:03:49 PM, Thur Nov 26, 2026, ended at: 8:30:33 PM,
+        Thur Nov 26, 2026, with elapsed time (wall clock): 1.6 ks (26m 
+        43.6s).
+spectre completes with 0 errors, 10 warnings, and 12 notices.

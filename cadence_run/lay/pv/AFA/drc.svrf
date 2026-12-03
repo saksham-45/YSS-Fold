@@ -1,0 +1,10 @@
+#define $c52lm
+#undefine $c53lm
+#define $GROUP_OPTIONS Block
+LAYOUT PATH "/home/s/srivastava1/cda4213_final/lay/MULT14_oa.gds"
+LAYOUT PRIMARY "AFA"
+LAYOUT SYSTEM GDSII
+DRC RESULTS DATABASE "drc.db" ASCII
+DRC SUMMARY REPORT "drc.sum" HIER
+DRC ICSTATION YES
+INCLUDE "/shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/verification/calibre/drc.rf"

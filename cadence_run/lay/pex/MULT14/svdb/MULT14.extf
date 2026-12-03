@@ -1,0 +1,10 @@
+# Automagically generated file: Please do not edit!
+lvs_ExtfVersion 3
+lvs_ExtRunTimes 1795729224 1795729225
+lvs_ExtOutFile RUNDIR /home/s/srivastava1/cda4213_final/lay/pex/MULT14
+lvs_ExtOutFile RULES_FILE pex.svrf
+lvs_ExtInfoExtSummary {0 0 0 0 0 0 0 0 0 0 0}
+lvs_ExtInfoDfmSummary {0}
+lvs_ExtOutFile LAYOUT_NETLIST svdb/MULT14.sp
+lvs_ExtOutFile EXTRACTION_REPORT lvs_summary.ext
+lvs_ExtOutFile LAYOUT_PDSP {  svdb/MULT14.pdsp }

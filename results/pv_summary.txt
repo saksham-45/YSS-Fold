@@ -1,0 +1,7 @@
+PV INV drc=0 checks=239 lvs=CORRECT ports=4 nets=4 nmos=1 pmos=1
+PV NAND2 drc=0 checks=239 lvs=CORRECT ports=5 nets=6 nmos=2 pmos=2
+PV MUX2 drc=0 checks=239 lvs=CORRECT ports=7 nets=12 nmos=6 pmos=6
+PV DFF drc=0 checks=239 lvs=CORRECT ports=6 nets=17 nmos=13 pmos=13
+PV FA drc=0 checks=239 lvs=CORRECT ports=7 nets=19 nmos=14 pmos=14
+PV AFA drc=0 checks=239 lvs=CORRECT ports=8 nets=23 nmos=17 pmos=17
+PV MULT14 drc=0 checks=239 lvs=CORRECT ports=8 nets=4469 nmos=4462 pmos=4462

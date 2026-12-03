@@ -1,0 +1,8 @@
+//OK 
+//NUMBER_OF_HEADER_LINES: 6
+//VERSION: 1
+//TOKEN_DELIMITER: "
+//TOKEN_SEPARATOR: " "
+//FORMAT: "time" "calibre version" "command line"
+"Thu Nov 26 16:35:24 2026 " "v2014.4_18.13" "-xrc -pdb -c pex.svrf"
+"Thu Nov 26 16:35:27 2026 " "v2014.4_18.13" "-xrc -fmt -c pex.svrf"

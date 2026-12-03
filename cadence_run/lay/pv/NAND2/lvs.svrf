@@ -1,0 +1,284 @@
+#define $c52lm
+#undefine $c53lm
+#DEFINE IGNORE_PCELL_TEXT
+///////////////////////////////////////////////////////////////////////////////
+//
+// ON template calibre LVS control file for amis500cxakxx.
+//
+// Revision Rev3.0
+//
+// Created by createCalibreCtrl.sh revision 1.90
+//
+// INCLUDED file:
+// Calibre_LVS_amis500cxakxx.rf is an ON supplied Calibre rule file
+// and should never be altered
+//
+// Variables that start with $ are environment variables.  If you run command
+// line Calibre, please include the proc_option_calibre_var file created by the
+// Process Option Tool.
+//
+///////////////////////////////////////////////////////////////////////////////
+//
+// NOTE: TOP LEVEL METAL CODES:
+// $c52lm : 2 layer metal design
+// $c53lm : 3 layer metal design
+//
+
+// #DEFINE DONOTCHECK_SOFTCON	// turn off soft connection
+// #DEFINE DONOTCHECK_SIZES	// turn off size checking
+// #DEFINE PHYVER_DEBUG_MODE	// turn off size checking and etc
+// #DEFINE turnOnFilters	// enable DELDIF
+// #DEFINE SMASH_SERIES_MOS
+// #DEFINE SMASH_SERIES_CAPACITORS
+// #DEFINE DO_NOT_SMASH_SERIES_RESISTORS
+// #DEFINE CHECK_DMOSNS	// whether to check dmos ns parameter
+// #DEFINE IGNORE_PCELL_TEXT	// ignore pcell text objects to avoid short circuit warnings (such as when MOS S/B tied together)
+VARIABLE PROPERTY_TOLERANCE 0.1
+VARIABLE mbend_effect 0.5
+VARIABLE rbend_effect 0.5
+ 
+LAYOUT SYSTEM GDSII
+LAYOUT PATH "/home/s/srivastava1/cda4213_final/lay/MULT14_oa.gds"
+LAYOUT PRIMARY "NAND2"
+
+SOURCE SYSTEM SPICE
+SOURCE PATH "/home/s/srivastava1/cda4213_final/cdl/MULT14.cdl"
+SOURCE PRIMARY "NAND2"
+
+//--------------------------------------------------------
+// device recognition and connectivity extraction
+//--------------------------------------------------------
+
+//Do not extract:
+//EXCLUDE CELL revblock REVBLOCK LOGO IDAHOST TESTDEV SEALRING
+//EXCLUDE CELL "IO*" "IB*" "OB*" "PAD50X*"
+
+LAYOUT ERROR ON INPUT   YES // NO = continues even if GDS file is corrupted
+LVS ABORT ON SUPPLY ERROR NO// YES= stops if shorts/opens on supply detected
+LVS ABORT ON SOFTCHK    NO  // YES= stops if softconnections detected
+
+#IFNDEF DONOTCHECK_SOFTCON
+  LVS SOFTCHK ntubNotResCopy UPPER
+  LVS SOFTCHK ntubNotRes UPPER
+  LVS SOFTCHK ptubs UPPER
+#ENDIF
+
+TEXT DEPTH PRIMARY
+PORT DEPTH PRIMARY
+VIRTUAL CONNECT COLON   NO  // YES= connects labels like gnd: - gnd: - gnd:1
+//VIRTUAL CONNECT NAME  "?" // connects any labelled opens
+
+LVS ISOLATE SHORTS      YES // BY NET //...BY NET modifies the flagging mode
+LVS EXECUTE ERC         NO  // YES to enable additional info (DRC licence!!!)
+
+//improves hier. operation:
+LAYOUT BASE LAYER ACT POLY1 POLY2 CNT_1 CREC DREC DREC2 RES LREC
+
+//---------------------------
+//       comparison
+//---------------------------
+//
+//   general settings
+//
+SOURCE CASE YES
+LAYOUT CASE YES
+LVS COMPARE CASE YES
+
+LVS SPICE ALLOW UNQUOTED STRINGS YES
+LVS EXPAND UNBALANCED CELLS	 YES
+LVS STRICT SUBTYPES		 YES
+
+//
+//   device reduction
+//
+
+//typical:
+LVS SPICE REPLICATE DEVICES	YES // parallel reduction disabled devices with m>1 need this
+LVS REDUCE PARALLEL MOS		YES
+LVS REDUCE SPLIT GATES		YES // parallel reduction of cascoded moses
+LVS REDUCE PARALLEL BIPOLAR	YES
+LVS REDUCE C PARALLEL		YES  [effective area,peri area=sum(area) peri=sum(peri)]
+LVS REDUCE PARALLEL RESISTORS	YES
+LVS REDUCE PARALLEL DIODES	YES  [effective a,peri a=sum(a) peri=sum(peri)]
+
+DMACRO LVS_REDUCE_PARALLEL_GATE_CAPACITOR model {
+  LVS REDUCE C(model) PARALLEL YES [
+    EFFECTIVE L,W
+    P = sum(W*L)
+    Q = sum(W/L)
+    W = sqrt(P*Q)
+    L = sqrt(P/Q)
+  ]
+}
+
+CMACRO LVS_REDUCE_PARALLEL_GATE_CAPACITOR anmv
+CMACRO LVS_REDUCE_PARALLEL_GATE_CAPACITOR apmv
+CMACRO LVS_REDUCE_PARALLEL_GATE_CAPACITOR pipcnm
+CMACRO LVS_REDUCE_PARALLEL_GATE_CAPACITOR pipcpm
+LVS REDUCE schd PARALLEL NO
+LVS REDUCE schd SERIES PLUS MINUS NO
+LVS REDUCE enmesq PARALLEL NO
+LVS REDUCE enmesq SERIES S D NO
+LVS REDUCE thru PARALLEL YES
+LVS REDUCE thru SERIES TERM1 TERM2 YES
+LVS REDUCE probe PARALLEL YES
+LVS REDUCE "ext" PARALLEL YES
+LVS REDUCE v5 PARALLEL YES
+LVS REDUCE v12 PARALLEL YES
+LVS REDUCE v20 PARALLEL YES
+LVS REDUCE v40 PARALLEL YES
+
+//case-by-case:
+#IFDEF DO_NOT_SMASH_SERIES_RESISTORS
+  LVS REDUCE SERIES RESISTORS   NO
+#ENDIF
+ 
+#IFNDEF SMASH_SERIES_CAPACITORS
+  LVS REDUCE SERIES CAPACITORS  NO
+#ENDIF
+
+#IFDEF SMASH_SERIES_MOS
+  LVS REDUCE SERIES MOS 	YES // default is NO
+#ENDIF
+
+//Filtering of unused devices:
+// LVS FILTER UNUSED OPTION  // (un)comment any of the following
+// AB RC RE RG YC O //if pins are shorted on a M, R, C, D, and Bipolar devices (O recursive)
+// AE ZB ZC ZD ZE O //if pins are floating on a M, R, C, D, or Bipolar device (O recursive)
+// Please run mgcdocs for other options
+
+//Filtering of parasitic devices in schematic (devices in analogLib/parasitics):
+LVS FILTER C("fillcap") OPEN
+LVS FILTER C("amisParasiticCap") OPEN
+LVS FILTER R("amisParasiticRes") SHORT
+LVS FILTER L("amisParasiticInd") SHORT
+
+//complete removals:
+//LVS FILTER R l <= 0.1e-06 SHORT // small R shorted (shorter than 0.1um)
+
+LVS FILTER D(ppnwd) OPEN
+LVS FILTER D(nppwd) OPEN
+LVS FILTER D(nwpsubd) OPEN
+
+//
+//    property tracing
+//
+
+#IFNDEF DONOTCHECK_SIZES
+  DMACRO TRACE_2PROPERTY type component sparam1 lparam1 sparam2 lparam2 tol {
+    TRACE PROPERTY type(component) sparam1 lparam1 tol
+    TRACE PROPERTY type(component) sparam2 lparam2 tol
+  }
+
+  // property tracing for generic device types
+  TRACE PROPERTY LDD l l PROPERTY_TOLERANCE
+  TRACE PROPERTY LDD w w PROPERTY_TOLERANCE
+  TRACE PROPERTY LDDN l l PROPERTY_TOLERANCE
+  TRACE PROPERTY LDDN w w PROPERTY_TOLERANCE
+  TRACE PROPERTY LDDP l l PROPERTY_TOLERANCE
+  TRACE PROPERTY LDDP w w PROPERTY_TOLERANCE
+  TRACE PROPERTY M l l PROPERTY_TOLERANCE
+  TRACE PROPERTY M w w PROPERTY_TOLERANCE
+  TRACE PROPERTY MN l l PROPERTY_TOLERANCE
+  TRACE PROPERTY MN w w PROPERTY_TOLERANCE
+  TRACE PROPERTY MP l l PROPERTY_TOLERANCE
+  TRACE PROPERTY MP w w PROPERTY_TOLERANCE
+  TRACE PROPERTY Q a a PROPERTY_TOLERANCE
+  TRACE PROPERTY C a "area" PROPERTY_TOLERANCE
+  TRACE PROPERTY C p "peri" PROPERTY_TOLERANCE
+  TRACE PROPERTY D a a PROPERTY_TOLERANCE
+  TRACE PROPERTY D p "peri" PROPERTY_TOLERANCE
+  TRACE PROPERTY R l l PROPERTY_TOLERANCE
+  TRACE PROPERTY R w w PROPERTY_TOLERANCE
+
+  // property tracing for specific devices
+  TRACE PROPERTY C(anmv) l l PROPERTY_TOLERANCE
+  TRACE PROPERTY C(anmv) w w PROPERTY_TOLERANCE
+  TRACE PROPERTY C(apmv) l l PROPERTY_TOLERANCE
+  TRACE PROPERTY C(apmv) w w PROPERTY_TOLERANCE
+  TRACE PROPERTY C(pipcnm) l l PROPERTY_TOLERANCE
+  TRACE PROPERTY C(pipcnm) w w PROPERTY_TOLERANCE
+  TRACE PROPERTY C(pipcpm) l l PROPERTY_TOLERANCE
+  TRACE PROPERTY C(pipcpm) w w PROPERTY_TOLERANCE
+
+  // property mapping for reduced device prop calculation
+  LVS PROPERTY MAP C "area" a SOURCE
+  LVS PROPERTY MAP C "peri" p SOURCE
+  LVS PROPERTY MAP D "peri" p SOURCE
+#ENDIF
+
+//
+//  pins & ports
+//
+
+LVS SPICE PREFER PINS YES // over likenamed global nets
+LVS IGNORE PORTS      NO  // YES = ports are not checked
+LVS CHECK PORT NAMES  YES  // port names are checked
+LVS GLOBALS ARE PORTS YES // Globals = .GLOBAL in netlist
+
+// Why POWER/GROUND names:
+// 1) required for LVS RECOGNIZE GATES SIMPLE or ALL
+// 2) to filter-out NMOSes with gate on GROUND and PMOSes with gate on POWER
+LVS POWER NAME "LVCC" "LVDD" "AVDD" "VCC" "VDD" "PS" "vdd!"
+LVS GROUND NAME "LVSS" "AVSS" "ASUB" "SUB" "VSS" "GND" "NS" "gnd!"
+LVS RECOGNIZE GATES NONE	// NONE (DEFAULT) or SIMPLE or ALL
+
+// if lvs report short warnings when MOS S and B pins are tied together,
+// define the variable to eliminate the warnings. Add more names to LAYOUT CELL LIST if necessary.
+#IFDEF IGNORE_PCELL_TEXT
+  LAYOUT CELL LIST PCELLS "enm$$*" "epm$$*"	// use "*$$*" for all pcells
+  LAYOUT IGNORE TEXT CELL LIST PCELLS
+#ENDIF
+
+//	//	//
+//   debugging
+//	//	//
+
+#IFDEF PHYVER_DEBUG_MODE
+  //property tracing disabled in debug mode
+  LVS ALL CAPACITOR PINS SWAPPABLE YES
+  LVS PROPERTY RESOLUTION MAXIMUM 200 // ALL or number, 1 = OFF
+  LVS SOFT SUBSTRATE PINS YES // improves matching on extensive bulk mismatches
+  LVS REPORT MAXIMUM 100 
+#ELSE
+  LVS ALL CAPACITOR PINS SWAPPABLE NO
+  LVS REPORT MAXIMUM ALL
+#ENDIF
+
+//---------------------------
+//    output
+//---------------------------
+
+#IFDEF extract_ad_as
+  MASK SVDB DIRECTORY "svdb" QUERY XRC IXF NXF SLPH
+#ELSE
+  MASK SVDB DIRECTORY "svdb" QUERY
+#ENDIF
+
+ERC RESULTS DATABASE erc_results
+ERC KEEP EMPTY NO
+
+LVS REPORT "lvs.rep"
+LVS REPORT OPTION // (un)comment any of the following
+// A // = inst.details on unmatched nets (normally present already)
+   B // = inst.details on short/open debug
+   C // = inst.details on missing nets
+   D // = inst.details on missing instances
+// E // = no report on missing properties
+// E1// = Ignore missing properties that are used exclusively in Tolerance clauses of "LVS Reduce" statements.  
+   F // = no report on unbalanced smashed mosfets
+// G // = inst.details on property error
+// H // = no report on cell name correspondence in transcript (H-LVS)
+// I // = no report on isolated nets (=disable FLOAT check)
+// N // = report missing source inst.names found in layout
+   P // = no report on directly connected ports
+// R // = Disables reporting of ambiguity resolution points as an LVS error.  
+   S // = sconnect error details
+   V // = report virtual connections (see VIRTUAL CONNECT COLON YES)
+// W // = Flag an error if Source and layout refer to the same data.  
+// X // = in hier LVS a list of instances reported in the "COMPONENT TYPES WITH NONIDENTICAL SIGNAL PINS" section
+   LPE//= Unmatched layout passthrough nets cause error
+   SPE//= Unmatched source passthrough nets cause error
+
+INCLUDE "$c5_calibre_path/Calibre_EXT_amis500cxakxx.rf"
+LVS REDUCE SERIES MOS NO

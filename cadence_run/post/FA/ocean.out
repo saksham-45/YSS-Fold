@@ -1,0 +1,59 @@
+WARNING: HOST <sccompute0.rc.usf.edu> DOES NOT APPEAR TO BE A CADENCE SUPPORTED LINUX CONFIGURATION.
+         For More Info,  Please Run '<cdsroot>/tools.lnx86/bin/checkSysConf' <productId>.
+
+*WARNING* file /home/s/srivastava1/CDS.log File is already locked by some other process.
+*WARNING* file /home/s/srivastava1/CDS.log.1 File is already locked by some other process.
+*WARNING* file /home/s/srivastava1/CDS.log.2 File is already locked by some other process.
+COPYRIGHT © 1992-2015  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
+          © 1992-2015  UNIX SYSTEMS Laboratories INC.,
+                         Reproduced with permission.
+
+This Cadence Design Systems program and online documentation are
+proprietary/confidential information and may be disclosed/used only
+as authorized in a license agreement controlling such use and disclosure.
+
+          RESTRICTED RIGHTS NOTICE (SHORT FORM)
+Use/reproduction/disclosure is subject to restriction
+set forth at FAR 1252.227-19 or its equivalent.
+Loading geView.cxt 
+Loading menuBuilder.cxt 
+Loading schView.cxt 
+Loading selectSv.cxt 
+Loading LVS.cxt 
+Loading layerProc.cxt 
+Loading pte2.cxt 
+Loading xlUI.cxt 
+Loading auCore.cxt 
+Loading vhdl.cxt 
+Loading seismic.cxt 
+Loading ci.cxt 
+Loading ams.cxt 
+Virtuoso Framework License (111) was checked out successfully. Total checkout time was 0.07s.
+Loading dal.cxt 
+Loading awv.cxt 
+Loading oasis.cxt 
+*WARNING* (icLic-3) Could not get license Analog_Design_Environment_L
+*WARNING* (icLic-21) License Analog_Design_Environment_L ("95200") is not available to run ADE L.
+Trying to check out the license Analog_Design_Environment_XL ("95210") instead.
+*WARNING* (icLic-3) Could not get license Analog_Design_Environment_XL
+*WARNING* (icLic-21) License Analog_Design_Environment_XL ("95210") is not available to run ADE L.
+Trying to check out the license Analog_Design_Environment_GXL ("95220") instead.
+*WARNING* (icLic-4) Could not get token capability Analog_Design_Environment_GXL
+*WARNING* (icLic-22) License Analog_Design_Environment_GXL ("95220") is not available to run ADE L.
+Loading analog.cxt 
+Loading asimenv.cxt 
+Loading spectrei.cxt 
+Loading devCheck.cxt 
+Loading relXpert.cxt 
+Loading viva.cxt 
+CHECK A=0 B=0 CI=0 expected=00 got=00 PASS
+CHECK A=0 B=0 CI=1 expected=10 got=10 PASS
+CHECK A=0 B=1 CI=0 expected=10 got=10 PASS
+CHECK A=0 B=1 CI=1 expected=01 got=01 PASS
+CHECK A=1 B=0 CI=0 expected=10 got=10 PASS
+CHECK A=1 B=0 CI=1 expected=01 got=01 PASS
+CHECK A=1 B=1 CI=0 expected=01 got=01 PASS
+CHECK A=1 B=1 CI=1 expected=11 got=11 PASS
+RESULT post-layout FA checks=8 failed=0 PASS
+
+Loading lce.cxt 

@@ -1,0 +1,13 @@
+# CALIBRE-LVS DISCREPANCY VIEWER TCL FILE 
+# FILE: svdb/INV.dv
+dv_start matched                                  
+dv_global
+dv_discrep 1 {Warning: Ignored statement}
+dv_discrep_line {*.MEGA at line 19 in file "/home/s/srivastava1/cda4213_final/cdl/MULT14.cdl" not applied to earlier global-scope .PARAM statements}
+dv_discrep_line {}
+dv_discrep 2 {Warning: Ignored statement}
+dv_discrep_line {*.MEGA at line 19 in file "/home/s/srivastava1/cda4213_final/cdl/MULT14.cdl" not applied to earlier global-scope .OPTION (or equivalent) statements}
+dv_discrep_line {}
+dv_cell {INV} {INV} matched
+dv_obj_count -transformed_nets {4 4} -transformed_inst {1 1} -transformed_port {4 4}
+dv_end

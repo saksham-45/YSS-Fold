@@ -1,0 +1,16 @@
+// post-layout testbench: MULT14_wc_T18
+simulator lang=spectre
+global 0
+include "/shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/Default.scs" section=all
+include "/shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/mos.scs" section=typ
+include "/shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/cap.scs" section=typ
+include "/shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/res.scs" section=typ
+include "/shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/dio.scs" section=typ
+include "/shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/bip.scs" section=typ
+include "/shares/cda4213.001f26.hz/mosis_pdk/c5_1_2ext/c5_1_2/models/spectre/amis500cxakxx/var.scs" section=typ
+include "stim_MULT14_wc_T18.scs"
+V_gnd (gnd\! 0) vsource type=dc dc=0
+include "lay/pex/MULT14/MULT14.pex.scs"
+simulatorOptions options reltol=1e-3 vabstol=1e-6 iabstol=1e-12 temp=27 tnom=27 gmin=1e-12
+tran tran stop=3114n
+save CLK X_IN Y_IN LOAD TEST P_OUT s0_0 s1_0 s2_0 s3_0 s4_0 s5_0 s6_0 s7_0 s8_0 s9_0 s10_0 s11_0 s12_0 s13_0 p14 p15 p16 p17 p18 p19 p20 p21 p22 p23 p24 p25 p26 p27

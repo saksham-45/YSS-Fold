@@ -1,0 +1,132 @@
+simulator lang=spectre
+// flat netlist converted from pex/AFA/AFA.pex.sp
+mXG1\/MMn1B (N B XG1\/n0 gnd\!) enm w=3 l=0.6 ad=4.8 as=3.15 pd=9.2 ps=5.1 nrd=0.533333 nrs=0.35
+mXG1\/MMn0A (XG1\/n0 A gnd\! gnd\!) enm w=3 l=0.6 ad=3.15 as=3.15 pd=5.1 ps=5.1 nrd=0.35 nrs=0.35
+mXG2\/MMN0 (G N gnd\! gnd\!) enm w=3 l=0.6 ad=4.8 as=3.15 pd=9.2 ps=5.1 nrd=0.533333 nrs=0.35
+mXFA\/MMcna0A (XFA\/cna0 G gnd\! gnd\!) enm w=3 l=0.6 ad=4.8 as=3.15 pd=9.2 ps=5.1 nrd=0.533333 nrs=0.35
+mXFA\/MMcna0B (XFA\/cna0 SI gnd\! gnd\!) enm w=3 l=0.6 ad=3.15 as=3.15 pd=5.1 ps=5.1 nrd=0.35 nrs=0.35
+mXFA\/MMcna1CI (XFA\/COB CI XFA\/cna0 gnd\!) enm w=3 l=0.6 ad=3.15 as=3.15 pd=5.1 ps=5.1 nrd=0.35 nrs=0.35
+mXFA\/MMcnb1B (XFA\/COB SI XFA\/cnb0 gnd\!) enm w=3 l=0.6 ad=3.15 as=3.15 pd=5.1 ps=5.1 nrd=0.35 nrs=0.35
+mXFA\/MMcnb0A (XFA\/cnb0 G gnd\! gnd\!) enm w=3 l=0.6 ad=3.15 as=3.15 pd=5.1 ps=5.1 nrd=0.35 nrs=0.35
+mXFA\/XI1\/MMN0 (CO XFA\/COB gnd\! gnd\!) enm w=3 l=0.6 ad=4.8 as=3.15 pd=9.2 ps=5.1 nrd=0.533333 nrs=0.35
+mXFA\/XI2\/MMN0 (S XFA\/SB gnd\! gnd\!) enm w=3 l=0.6 ad=4.8 as=3.15 pd=9.2 ps=5.1 nrd=0.533333 nrs=0.35
+mXFA\/MMsnb0A (XFA\/snb0 G gnd\! gnd\!) enm w=3 l=0.6 ad=3.15 as=3.15 pd=5.1 ps=5.1 nrd=0.35 nrs=0.35
+mXFA\/MMsnb1B (XFA\/snb1 SI XFA\/snb0 gnd\!) enm w=3 l=0.6 ad=3.15 as=3.15 pd=5.1 ps=5.1 nrd=0.35 nrs=0.35
+mXFA\/MMsnb2CI (XFA\/SB CI XFA\/snb1 gnd\!) enm w=3 l=0.6 ad=3.15 as=3.15 pd=5.1 ps=5.1 nrd=0.35 nrs=0.35
+mXFA\/MMsna1COB (XFA\/SB XFA\/COB XFA\/sna0 gnd\!) enm w=3 l=0.6 ad=3.15 as=3.15 pd=5.1 ps=5.1 nrd=0.35 nrs=0.35
+mXFA\/MMsna0A (XFA\/sna0 G gnd\! gnd\!) enm w=3 l=0.6 ad=3.15 as=3.15 pd=5.1 ps=5.1 nrd=0.35 nrs=0.35
+mXFA\/MMsna0B (XFA\/sna0 SI gnd\! gnd\!) enm w=3 l=0.6 ad=3.15 as=3.15 pd=5.1 ps=5.1 nrd=0.35 nrs=0.35
+mXFA\/MMsna0CI (XFA\/sna0 CI gnd\! gnd\!) enm w=3 l=0.6 ad=3.15 as=4.8 pd=5.1 ps=9.2 nrd=0.35 nrs=0.533333
+mXG1\/MMPB (N B vdd\! vdd\!) epm w=4.8 l=0.6 ad=5.04 as=7.68 pd=6.9 ps=12.8 nrd=0.21875 nrs=0.333333
+mXG1\/MMPA (N A vdd\! vdd\!) epm w=4.8 l=0.6 ad=5.04 as=5.04 pd=6.9 ps=6.9 nrd=0.21875 nrs=0.21875
+mXG2\/MMP0 (G N vdd\! vdd\!) epm w=4.8 l=0.6 ad=7.68 as=5.04 pd=12.8 ps=6.9 nrd=0.333333 nrs=0.21875
+mXFA\/MMcpa0A (XFA\/cpa0 G vdd\! vdd\!) epm w=4.8 l=0.6 ad=7.68 as=5.04 pd=12.8 ps=6.9 nrd=0.333333 nrs=0.21875
+mXFA\/MMcpa0B (XFA\/cpa0 SI vdd\! vdd\!) epm w=4.8 l=0.6 ad=5.04 as=5.04 pd=6.9 ps=6.9 nrd=0.21875 nrs=0.21875
+mXFA\/MMcpa1CI (XFA\/COB CI XFA\/cpa0 vdd\!) epm w=4.8 l=0.6 ad=5.04 as=5.04 pd=6.9 ps=6.9 nrd=0.21875 nrs=0.21875
+mXFA\/MMcpb1B (XFA\/COB SI XFA\/cpb0 vdd\!) epm w=4.8 l=0.6 ad=5.04 as=5.04 pd=6.9 ps=6.9 nrd=0.21875 nrs=0.21875
+mXFA\/MMcpb0A (XFA\/cpb0 G vdd\! vdd\!) epm w=4.8 l=0.6 ad=5.04 as=5.04 pd=6.9 ps=6.9 nrd=0.21875 nrs=0.21875
+mXFA\/XI1\/MMP0 (CO XFA\/COB vdd\! vdd\!) epm w=4.8 l=0.6 ad=7.68 as=5.04 pd=12.8 ps=6.9 nrd=0.333333 nrs=0.21875
+mXFA\/XI2\/MMP0 (S XFA\/SB vdd\! vdd\!) epm w=4.8 l=0.6 ad=7.68 as=5.04 pd=12.8 ps=6.9 nrd=0.333333 nrs=0.21875
+mXFA\/MMspb0A (XFA\/spb0 G vdd\! vdd\!) epm w=4.8 l=0.6 ad=5.04 as=5.04 pd=6.9 ps=6.9 nrd=0.21875 nrs=0.21875
+mXFA\/MMspb1B (XFA\/spb1 SI XFA\/spb0 vdd\!) epm w=4.8 l=0.6 ad=5.04 as=5.04 pd=6.9 ps=6.9 nrd=0.21875 nrs=0.21875
+mXFA\/MMspb2CI (XFA\/SB CI XFA\/spb1 vdd\!) epm w=4.8 l=0.6 ad=5.04 as=5.04 pd=6.9 ps=6.9 nrd=0.21875 nrs=0.21875
+mXFA\/MMspa1COB (XFA\/SB XFA\/COB XFA\/spa0 vdd\!) epm w=4.8 l=0.6 ad=5.04 as=5.04 pd=6.9 ps=6.9 nrd=0.21875 nrs=0.21875
+mXFA\/MMspa0A (XFA\/spa0 G vdd\! vdd\!) epm w=4.8 l=0.6 ad=5.04 as=5.04 pd=6.9 ps=6.9 nrd=0.21875 nrs=0.21875
+mXFA\/MMspa0B (XFA\/spa0 SI vdd\! vdd\!) epm w=4.8 l=0.6 ad=5.04 as=5.04 pd=6.9 ps=6.9 nrd=0.21875 nrs=0.21875
+mXFA\/MMspa0CI (XFA\/spa0 CI vdd\! vdd\!) epm w=4.8 l=0.6 ad=5.04 as=7.68 pd=6.9 ps=12.8 nrd=0.21875 nrs=0.333333
+c_5 (N 0) capacitor c=3.40208f
+c_9 (XG1\/n0 0) capacitor c=0.273903f
+c_27 (G 0) capacitor c=11.2409f
+c_33 (XFA\/cna0 0) capacitor c=1.62219f
+c_48 (XFA\/COB 0) capacitor c=5.66405f
+c_53 (XFA\/cnb0 0) capacitor c=0.25045f
+c_59 (CO 0) capacitor c=1.59703f
+c_70 (S 0) capacitor c=4.48472f
+c_76 (XFA\/snb0 0) capacitor c=0.277817f
+c_82 (XFA\/snb1 0) capacitor c=0.216425f
+c_93 (XFA\/SB 0) capacitor c=3.28299f
+c_99 (XFA\/sna0 0) capacitor c=1.69023f
+c_106 (XFA\/cpa0 0) capacitor c=1.87086f
+c_112 (XFA\/cpb0 0) capacitor c=0.394027f
+c_117 (XFA\/spb0 0) capacitor c=0.414042f
+c_123 (XFA\/spb1 0) capacitor c=0.301859f
+c_129 (XFA\/spa0 0) capacitor c=2.15537f
+c_133 (B 0) capacitor c=3.07056f
+c_139 (A 0) capacitor c=3.03493f
+c_154 (CI 0) capacitor c=7.76359f
+c_171 (SI 0) capacitor c=10.1278f
+cc_1 (N XG1\/n0) capacitor c=0.127946f
+cc_2 (N G) capacitor c=0.467946f
+cc_3 (N B) capacitor c=0.806087f
+cc_4 (N A) capacitor c=0.836278f
+cc_5 (XG1\/n0 B) capacitor c=0.0853676f
+cc_6 (XG1\/n0 A) capacitor c=0.0853676f
+cc_7 (G XFA\/cna0) capacitor c=0.201983f
+cc_8 (G XFA\/COB) capacitor c=1.39174f
+cc_9 (G XFA\/cnb0) capacitor c=0.0749151f
+cc_10 (G CO) capacitor c=0.256573f
+cc_11 (G S) capacitor c=0.270312f
+cc_12 (G XFA\/snb0) capacitor c=0.0749151f
+cc_13 (G XFA\/SB) capacitor c=0.554872f
+cc_14 (G XFA\/sna0) capacitor c=0.115881f
+cc_15 (G XFA\/cpa0) capacitor c=0.403095f
+cc_16 (G XFA\/cpb0) capacitor c=0.188155f
+cc_17 (G XFA\/spb0) capacitor c=0.170055f
+cc_18 (G XFA\/spb1) capacitor c=0.0382277f
+cc_19 (G XFA\/spa0) capacitor c=0.198098f
+cc_20 (G A) capacitor c=0.16182f
+cc_21 (G CI) capacitor c=1.36708f
+cc_22 (G SI) capacitor c=1.22768f
+cc_23 (XFA\/cna0 XFA\/COB) capacitor c=0.0731445f
+cc_24 (XFA\/cna0 S) capacitor c=0.482116f
+cc_25 (XFA\/cna0 CI) capacitor c=0.0986182f
+cc_26 (XFA\/cna0 SI) capacitor c=0.161628f
+cc_27 (XFA\/COB XFA\/cnb0) capacitor c=0.148759f
+cc_28 (XFA\/COB CO) capacitor c=0.805115f
+cc_29 (XFA\/COB S) capacitor c=0.603922f
+cc_30 (XFA\/COB XFA\/snb0) capacitor c=0.104682f
+cc_31 (XFA\/COB XFA\/snb1) capacitor c=0.104682f
+cc_32 (XFA\/COB XFA\/SB) capacitor c=0.744186f
+cc_33 (XFA\/COB XFA\/sna0) capacitor c=0.303684f
+cc_34 (XFA\/COB XFA\/cpa0) capacitor c=0.0870665f
+cc_35 (XFA\/COB XFA\/cpb0) capacitor c=0.111671f
+cc_36 (XFA\/COB XFA\/spa0) capacitor c=0.144039f
+cc_37 (XFA\/COB CI) capacitor c=1.15999f
+cc_38 (XFA\/COB SI) capacitor c=3.0315f
+cc_39 (XFA\/cnb0 S) capacitor c=0.0381161f
+cc_40 (XFA\/cnb0 SI) capacitor c=0.104013f
+cc_41 (CO S) capacitor c=0.589862f
+cc_42 (CO CI) capacitor c=0.401908f
+cc_43 (CO SI) capacitor c=0.277276f
+cc_44 (S XFA\/SB) capacitor c=0.199116f
+cc_45 (S XFA\/cpa0) capacitor c=0.497938f
+cc_46 (S XFA\/cpb0) capacitor c=0.0385156f
+cc_47 (S CI) capacitor c=1.20584f
+cc_48 (S SI) capacitor c=0.351836f
+cc_49 (XFA\/snb0 XFA\/snb1) capacitor c=0.0613922f
+cc_50 (XFA\/snb0 XFA\/SB) capacitor c=0.036131f
+cc_51 (XFA\/snb0 SI) capacitor c=0.0822293f
+cc_52 (XFA\/snb1 XFA\/SB) capacitor c=0.0975232f
+cc_53 (XFA\/snb1 CI) capacitor c=0.0749151f
+cc_54 (XFA\/snb1 SI) capacitor c=0.0822293f
+cc_55 (XFA\/SB XFA\/sna0) capacitor c=0.0613922f
+cc_56 (XFA\/SB XFA\/spb1) capacitor c=0.123875f
+cc_57 (XFA\/SB XFA\/spa0) capacitor c=0.099481f
+cc_58 (XFA\/SB CI) capacitor c=1.16097f
+cc_59 (XFA\/SB SI) capacitor c=1.00879f
+cc_60 (XFA\/sna0 CI) capacitor c=0.109081f
+cc_61 (XFA\/sna0 SI) capacitor c=0.301326f
+cc_62 (XFA\/cpa0 A) capacitor c=0.00880959f
+cc_63 (XFA\/cpa0 CI) capacitor c=0.290348f
+cc_64 (XFA\/cpa0 SI) capacitor c=0.143835f
+cc_65 (XFA\/cpb0 CI) capacitor c=0.112872f
+cc_66 (XFA\/cpb0 SI) capacitor c=0.126938f
+cc_67 (XFA\/spb0 XFA\/spb1) capacitor c=0.110597f
+cc_68 (XFA\/spb0 CI) capacitor c=0.131198f
+cc_69 (XFA\/spb0 SI) capacitor c=0.131827f
+cc_70 (XFA\/spb1 CI) capacitor c=0.258136f
+cc_71 (XFA\/spb1 SI) capacitor c=0.131827f
+cc_72 (XFA\/spa0 CI) capacitor c=0.424804f
+cc_73 (XFA\/spa0 SI) capacitor c=0.182167f
+cc_74 (B A) capacitor c=0.0938138f
+cc_75 (CI SI) capacitor c=1.81497f

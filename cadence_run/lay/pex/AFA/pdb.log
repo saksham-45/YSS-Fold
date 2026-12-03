@@ -1,0 +1,630 @@
+//  Calibre v2014.4_18.13    Wed Nov 5 16:04:06 PST 2014
+//  Calibre Utility Library   v0-7_7-2014-2    Tue Jul 8 18:35:09 PDT 2014
+//  Litho Libraries v2014.4_18.13  Wed Nov 5 16:04:06 PST 2014
+//
+//        Copyright Mentor Graphics Corporation 1996-2014
+//                       All Rights Reserved.
+//   THIS WORK CONTAINS TRADE SECRET AND PROPRIETARY INFORMATION
+//      WHICH IS THE PROPERTY OF MENTOR GRAPHICS CORPORATION
+//        OR ITS LICENSORS AND IS SUBJECT TO LICENSE TERMS.
+//
+//  Mentor Graphics software executing under x86-64 Linux
+//
+//  Running on Linux sclogin1.rc.usf.edu 3.10.0-862.11.6.el7.x86_64 #1 SMP Fri Aug 10 16:55:11 UTC 2018 x86_64 glibc 2.17/NPTL 2.17
+//  64 bit virtual addressing enabled
+//  Running aoi_cal_2014.4_18.13/pkgs/icv/pvt/calibre -xrc -pdb -c pex.svrf
+//  Process ID: 141416
+//
+//  Starting time: Thu Nov 26 16:35:24 2026
+//
+//  Command line arguments used:   -64 -xrc -pdb -c pex.svrf
+//
+
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+-----          STANDARD VERIFICATION RULE FILE COMPILATION MODULE          -----
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+
+--- RULE FILE = pex.svrf
+
+#define $c52lm
+#undefine $c53lm
+///////////////////////////////////////////////////////////////////////////////
+//
+// ON template calibre XRC control file for amis500cxakxx.
+//
+// Revision Rev3.0
+//
+// Created by createCalibreCtrl.sh revision 1.90
+//
+// INCLUDED file:
+// Calibre_XRC_amis500cxakxx.rf is an ON supplied Calibre rule file
+// and should never be altered
+//
+// Variables that start with $ are environment variables.  If you run command
+// line Calibre, please include the proc_option_calibre_var file created by the
+// Process Option Tool.
+//
+///////////////////////////////////////////////////////////////////////////////
+//
+// NOTE: TOP LEVEL METAL CODES:
+// $c52lm : 2 layer metal design
+// $c53lm : 3 layer metal design
+//
+
+// #DEFINE DONOTCHECK_SOFTCON	// turn off soft connection
+// #DEFINE DONOTCHECK_SIZES	// turn off size checking
+// #DEFINE PHYVER_DEBUG_MODE	// turn off size checking and etc
+// #DEFINE turnOnFilters	// enable DELDIF
+// #DEFINE SMASH_SERIES_MOS
+// #DEFINE SMASH_SERIES_CAPACITORS
+// #DEFINE DO_NOT_SMASH_SERIES_RESISTORS
+// #DEFINE CHECK_DMOSNS	// whether to check dmos ns parameter
+// #DEFINE IGNORE_PCELL_TEXT	// ignore pcell text objects to avoid short circuit warnings (such as when MOS S/B tied together)
+VARIABLE PROPERTY_TOLERANCE 0.1
+VARIABLE mbend_effect 0.5
+VARIABLE rbend_effect 0.5
+PEX CORNER typical min max	// DO NOT MODIFY!!!
+#DEFINE extract_ad_as
+ 
+LAYOUT SYSTEM GDSII
+LAYOUT PATH "/home/s/srivastava1/cda4213_final/lay/MULT14_oa.gds"
+LAYOUT PRIMARY "AFA"
+
+SOURCE SYSTEM SPICE
+SOURCE PATH "/home/s/srivastava1/cda4213_final/cdl/MULT14.cdl"
+SOURCE PRIMARY "AFA"
+
+
+PEX NETLIST "AFA.pex.sp" HSPICE 1 SOURCENAMES
+PEX EXTRACT EXCLUDE SOURCENAMES "LVCC" "LVDD" "AVDD" "VCC" "VDD" "PS" "vdd!" "LVSS" "AVSS" "ASUB" "SUB" "VSS" "GND" "NS" "gnd!"
+PEX REDUCE TICER 1e9	// Pls modify the frequency(Hz) to suit your design!!!
+// PEX PIN ORDER SOURCE
+
+//--------------------------------------------------------
+// device recognition and connectivity extraction
+//--------------------------------------------------------
+
+//Do not extract:
+//EXCLUDE CELL revblock REVBLOCK LOGO IDAHOST TESTDEV SEALRING
+//EXCLUDE CELL "IO*" "IB*" "OB*" "PAD50X*"
+
+LAYOUT ERROR ON INPUT   YES // NO = continues even if GDS file is corrupted
+LVS ABORT ON SUPPLY ERROR NO// YES= stops if shorts/opens on supply detected
+LVS ABORT ON SOFTCHK    NO  // YES= stops if softconnections detected
+
+#IFNDEF DONOTCHECK_SOFTCON
+  LVS SOFTCHK ntubNotResCopy UPPER
+  LVS SOFTCHK ntubNotRes UPPER
+  LVS SOFTCHK ptubs UPPER
+#ENDIF
+
+TEXT DEPTH PRIMARY
+PORT DEPTH PRIMARY
+VIRTUAL CONNECT COLON   NO  // YES= connects labels like gnd: - gnd: - gnd:1
+//VIRTUAL CONNECT NAME  "?" // connects any labelled opens
+
+LVS ISOLATE SHORTS      YES // BY NET //...BY NET modifies the flagging mode
+LVS EXECUTE ERC         NO  // YES to enable additional info (DRC licence!!!)
+
+//improves hier. operation:
+LAYOUT BASE LAYER ACT POLY1 POLY2 CNT_1 CREC DREC DREC2 RES LREC
+
+//---------------------------
+//       comparison
+//---------------------------
+//
+//   general settings
+//
+SOURCE CASE YES
+LAYOUT CASE YES
+LVS COMPARE CASE YES
+
+LVS SPICE ALLOW UNQUOTED STRINGS YES
+LVS EXPAND UNBALANCED CELLS	 YES
+LVS STRICT SUBTYPES		 YES
+
+//
+//   device reduction
+//
+
+//typical:
+LVS SPICE REPLICATE DEVICES	YES // parallel reduction disabled devices with m>1 need this
+LVS REDUCE PARALLEL MOS		YES
+LVS REDUCE SPLIT GATES		YES // parallel reduction of cascoded moses
+LVS REDUCE PARALLEL BIPOLAR	YES
+LVS REDUCE C PARALLEL		YES  [effective area,peri area=sum(area) peri=sum(peri)]
+LVS REDUCE PARALLEL RESISTORS	YES
+LVS REDUCE PARALLEL DIODES	YES  [effective a,peri a=sum(a) peri=sum(peri)]
+
+DMACRO LVS_REDUCE_PARALLEL_GATE_CAPACITOR model {
+  LVS REDUCE C(model) PARALLEL YES [
+    EFFECTIVE L,W
+    P = sum(W*L)
+    Q = sum(W/L)
+    W = sqrt(P*Q)
+    L = sqrt(P/Q)
+  ]
+}
+
+CMACRO LVS_REDUCE_PARALLEL_GATE_CAPACITOR anmv
+CMACRO LVS_REDUCE_PARALLEL_GATE_CAPACITOR apmv
+CMACRO LVS_REDUCE_PARALLEL_GATE_CAPACITOR pipcnm
+CMACRO LVS_REDUCE_PARALLEL_GATE_CAPACITOR pipcpm
+LVS REDUCE schd PARALLEL NO
+LVS REDUCE schd SERIES PLUS MINUS NO
+LVS REDUCE enmesq PARALLEL NO
+LVS REDUCE enmesq SERIES S D NO
+LVS REDUCE thru PARALLEL YES
+LVS REDUCE thru SERIES TERM1 TERM2 YES
+LVS REDUCE probe PARALLEL YES
+LVS REDUCE "ext" PARALLEL YES
+LVS REDUCE v5 PARALLEL YES
+LVS REDUCE v12 PARALLEL YES
+LVS REDUCE v20 PARALLEL YES
+LVS REDUCE v40 PARALLEL YES
+
+//case-by-case:
+#IFDEF DO_NOT_SMASH_SERIES_RESISTORS
+  LVS REDUCE SERIES RESISTORS   NO
+#ENDIF
+ 
+#IFNDEF SMASH_SERIES_CAPACITORS
+  LVS REDUCE SERIES CAPACITORS  NO
+#ENDIF
+
+#IFDEF SMASH_SERIES_MOS
+  LVS REDUCE SERIES MOS 	YES // default is NO
+#ENDIF
+
+//Filtering of unused devices:
+// LVS FILTER UNUSED OPTION  // (un)comment any of the following
+// AB RC RE RG YC O //if pins are shorted on a M, R, C, D, and Bipolar devices (O recursive)
+// AE ZB ZC ZD ZE O //if pins are floating on a M, R, C, D, or Bipolar device (O recursive)
+// Please run mgcdocs for other options
+
+//Filtering of parasitic devices in schematic (devices in analogLib/parasitics):
+LVS FILTER C("fillcap") OPEN
+LVS FILTER C("amisParasiticCap") OPEN
+LVS FILTER R("amisParasiticRes") SHORT
+LVS FILTER L("amisParasiticInd") SHORT
+
+//complete removals:
+//LVS FILTER R l <= 0.1e-06 SHORT // small R shorted (shorter than 0.1um)
+
+LVS FILTER D(ppnwd) OPEN
+LVS FILTER D(nppwd) OPEN
+LVS FILTER D(nwpsubd) OPEN
+
+//
+//    property tracing
+//
+
+#IFNDEF DONOTCHECK_SIZES
+  DMACRO TRACE_2PROPERTY type component sparam1 lparam1 sparam2 lparam2 tol {
+    TRACE PROPERTY type(component) sparam1 lparam1 tol
+    TRACE PROPERTY type(component) sparam2 lparam2 tol
+  }
+
+  // property tracing for generic device types
+  TRACE PROPERTY LDD l l PROPERTY_TOLERANCE
+  TRACE PROPERTY LDD w w PROPERTY_TOLERANCE
+  TRACE PROPERTY LDDN l l PROPERTY_TOLERANCE
+  TRACE PROPERTY LDDN w w PROPERTY_TOLERANCE
+  TRACE PROPERTY LDDP l l PROPERTY_TOLERANCE
+  TRACE PROPERTY LDDP w w PROPERTY_TOLERANCE
+  TRACE PROPERTY M l l PROPERTY_TOLERANCE
+  TRACE PROPERTY M w w PROPERTY_TOLERANCE
+  TRACE PROPERTY MN l l PROPERTY_TOLERANCE
+  TRACE PROPERTY MN w w PROPERTY_TOLERANCE
+  TRACE PROPERTY MP l l PROPERTY_TOLERANCE
+  TRACE PROPERTY MP w w PROPERTY_TOLERANCE
+  TRACE PROPERTY Q a a PROPERTY_TOLERANCE
+  TRACE PROPERTY C a "area" PROPERTY_TOLERANCE
+  TRACE PROPERTY C p "peri" PROPERTY_TOLERANCE
+  TRACE PROPERTY D a a PROPERTY_TOLERANCE
+  TRACE PROPERTY D p "peri" PROPERTY_TOLERANCE
+  TRACE PROPERTY R l l PROPERTY_TOLERANCE
+  TRACE PROPERTY R w w PROPERTY_TOLERANCE
+
+  // property tracing for specific devices
+  TRACE PROPERTY C(anmv) l l PROPERTY_TOLERANCE
+  TRACE PROPERTY C(anmv) w w PROPERTY_TOLERANCE
+  TRACE PROPERTY C(apmv) l l PROPERTY_TOLERANCE
+  TRACE PROPERTY C(apmv) w w PROPERTY_TOLERANCE
+  TRACE PROPERTY C(pipcnm) l l PROPERTY_TOLERANCE
+  TRACE PROPERTY C(pipcnm) w w PROPERTY_TOLERANCE
+  TRACE PROPERTY C(pipcpm) l l PROPERTY_TOLERANCE
+  TRACE PROPERTY C(pipcpm) w w PROPERTY_TOLERANCE
+
+  // property mapping for reduced device prop calculation
+  LVS PROPERTY MAP C "area" a SOURCE
+  LVS PROPERTY MAP C "peri" p SOURCE
+  LVS PROPERTY MAP D "peri" p SOURCE
+#ENDIF
+
+//
+//  pins & ports
+//
+
+LVS SPICE PREFER PINS YES // over likenamed global nets
+LVS IGNORE PORTS      NO  // YES = ports are not checked
+LVS CHECK PORT NAMES  YES  // port names are checked
+LVS GLOBALS ARE PORTS YES // Globals = .GLOBAL in netlist
+
+// Why POWER/GROUND names:
+// 1) required for LVS RECOGNIZE GATES SIMPLE or ALL
+// 2) to filter-out NMOSes with gate on GROUND and PMOSes with gate on POWER
+LVS POWER NAME "LVCC" "LVDD" "AVDD" "VCC" "VDD" "PS" "vdd!"
+LVS GROUND NAME "LVSS" "AVSS" "ASUB" "SUB" "VSS" "GND" "NS" "gnd!"
+LVS RECOGNIZE GATES NONE	// NONE (DEFAULT) or SIMPLE or ALL
+
+// if lvs report short warnings when MOS S and B pins are tied together,
+// define the variable to eliminate the warnings. Add more names to LAYOUT CELL LIST if necessary.
+#IFDEF IGNORE_PCELL_TEXT
+  LAYOUT CELL LIST PCELLS "enm$$*" "epm$$*"	// use "*$$*" for all pcells
+  LAYOUT IGNORE TEXT CELL LIST PCELLS
+#ENDIF
+
+//	//	//
+//   debugging
+//	//	//
+
+#IFDEF PHYVER_DEBUG_MODE
+  //property tracing disabled in debug mode
+  LVS ALL CAPACITOR PINS SWAPPABLE YES
+  LVS PROPERTY RESOLUTION MAXIMUM 200 // ALL or number, 1 = OFF
+  LVS SOFT SUBSTRATE PINS YES // improves matching on extensive bulk mismatches
+  LVS REPORT MAXIMUM 100 
+#ELSE
+  LVS ALL CAPACITOR PINS SWAPPABLE NO
+  LVS REPORT MAXIMUM ALL
+#ENDIF
+
+//---------------------------
+//    output
+//---------------------------
+
+#IFDEF extract_ad_as
+  MASK SVDB DIRECTORY "svdb" QUERY XRC IXF NXF SLPH
+#ELSE
+  MASK SVDB DIRECTORY "svdb" QUERY
+#ENDIF
+
+ERC RESULTS DATABASE erc_results
+ERC KEEP EMPTY NO
+
+LVS REPORT "lvs_summary"
+LVS REPORT OPTION // (un)comment any of the following
+// A // = inst.details on unmatched nets (normally present already)
+   B // = inst.details on short/open debug
+   C // = inst.details on missing nets
+   D // = inst.details on missing instances
+// E // = no report on missing properties
+// E1// = Ignore missing properties that are used exclusively in Tolerance clauses of "LVS Reduce" statements.  
+   F // = no report on unbalanced smashed mosfets
+// G // = inst.details on property error
+// H // = no report on cell name correspondence in transcript (H-LVS)
+// I // = no report on isolated nets (=disable FLOAT check)
+// N // = report missing source inst.names found in layout
+   P // = no report on directly connected ports
+// R // = Disables reporting of ambiguity resolution points as an LVS error.  
+   S // = sconnect error details
+   V // = report virtual connections (see VIRTUAL CONNECT COLON YES)
+// W // = Flag an error if Source and layout refer to the same data.  
+// X // = in hier LVS a list of instances reported in the "COMPONENT TYPES WITH NONIDENTICAL SIGNAL PINS" section
+   LPE//= Unmatched layout passthrough nets cause error
+   SPE//= Unmatched source passthrough nets cause error
+#IFDEF $c52lm
+    INCLUDE "$c5_calibre_path/Calibre_XRC_amis500cxakxx_tt.rf"
+#ELSE
+    INCLUDE "$c5_calibre_path/Calibre_XRC_amis500cxakxx_ttt.rf"
+#ENDIF
+INCLUDE "$c5_calibre_path/Calibre_EXT_amis500cxakxx.rf"
+INCLUDE "$c5_calibre_path/Calibre_XRC_amis500cxakxx_shldCap.rf"
+
+
+--- STANDARD VERIFICATION RULE FILE COMPILATION MODULE COMPLETED.  CPU TIME = 0  REAL TIME = 0  LVHEAP = 2/3/10
+//  Running on 2 CPUs (pending licensing) 
+//
+
+//  Applying licensing policy...
+//  calibrexrc license acquired.
+
+//  Licensed Products
+//  -----------------
+//  Base products running on 2 cores:
+//  - xRC PDB
+
+--- HDB RESTORATION COMPLETED.  CPU TIME = 0  REAL TIME = 0  MALLOC = 51/51/51
+
+--- CALIBRE xRC::ACQUIRING AND VERIFYING EXTRACTION SPECIFIC DATA ---
+	Requested information:              
+xRCSPECIFIC DATA ACQUISITION complete: CPU TIME = 0  REAL TIME = 0 LVHEAP = 76/77/79 MALLOC = 51/51/51
+
+-------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------
+----- CALIBRE xRC::HIERARCHICAL PARASITIC EXTRACTION - Thu Nov 26 16:35:24 2026 -----
+-------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------
+-----  CALIBRE xRC::HIERARCHICAL PARASITIC EXTRACTOR - EXECUTIVE MODULE    -----
+--------------------------------------------------------------------------------
+
+
+
+//  PEX EXTRACTION MODE: FLAT-(TRANSISTOR LEVEL)
+//  PEX EXTRACTION TYPE: C
+
+//  PEX OPTIONS USED DURING EXTRACTION:
+//  -----------------------------------
+//  PEX CORNER typical min max 
+//  PEX RESISTANCE PARAMETER poly1NoRes TC1 0.004 
+//  PEX RESISTANCE PARAMETER poly2NoRes TC1 0.004 
+//  PEX RESISTANCE PARAMETER m1NoRes TC1 0.004 
+//  PEX RESISTANCE PARAMETER m2NoRes TC1 0.004 
+//  UNIT CAPACITANCE: fF (1e-15).
+//  UNIT LENGTH: 1e-06
+//  -----------------------------------
+
+--------------------------------------------------------------------------------
+-----                     LUMPED PARASITICS EXTRACTION                     -----
+--------------------------------------------------------------------------------
+
+-------------------------------------------------------
+
+WARNING: Contact layer nTubTie cannot appear as one of the connected layers on CONNECT statement. CONNECT statement ignored.
+WARNING: Contact layer pTubTie cannot appear as one of the connected layers on CONNECT statement. CONNECT statement ignored.
+      Searching for connectivity for pin layer probeM1_S
+      Connectivity assigned to layer m1NoRes
+      Searching for connectivity for pin layer probeM2_S
+      Connectivity assigned to layer m2NoRes
+      Searching for connectivity for pin layer probeM3_S
+      Connectivity assigned to layer m3NoRes
+      Searching for connectivity for pin layer m1ThruTerm
+      Connectivity assigned to layer m1NoRes
+      Searching for connectivity for pin layer m2ThruTerm
+      Connectivity assigned to layer m2NoRes
+      Searching for connectivity for pin layer m3ThruTerm
+      Connectivity assigned to layer m3NoRes
+      Searching for connectivity for pin layer v12M1_S
+      Connectivity assigned to layer m1NoRes
+      Searching for connectivity for pin layer v12M2_S
+      Connectivity assigned to layer m2NoRes
+      Searching for connectivity for pin layer v12M3_S
+      Connectivity assigned to layer m3NoRes
+      Searching for connectivity for pin layer v20M1_S
+      Connectivity assigned to layer m1NoRes
+      Searching for connectivity for pin layer v20M2_S
+      Connectivity assigned to layer m2NoRes
+      Searching for connectivity for pin layer v20M3_S
+      Connectivity assigned to layer m3NoRes
+      Searching for connectivity for pin layer extM1_S
+      Connectivity assigned to layer m1NoRes
+      Searching for connectivity for pin layer extM2_S
+      Connectivity assigned to layer m2NoRes
+      Searching for connectivity for pin layer extM3_S
+      Connectivity assigned to layer m3NoRes
+      Searching for connectivity for pin layer pd3bbTerm_S
+      Connectivity assigned to layer psd
+      Searching for connectivity for pin layer nd3bbTerm_S
+      Connectivity assigned to layer nsd
+      Searching for connectivity for pin layer nwTermAll_S
+      Connectivity assigned to layer nsd
+      Searching for connectivity for pin layer pdTerm_S
+      Connectivity assigned to layer psd
+      Searching for connectivity for pin layer ndTerm_S
+      Connectivity assigned to layer nsd
+      Searching for connectivity for pin layer pd3Term_S
+      Connectivity assigned to layer psd
+      Searching for connectivity for pin layer nd3Term_S
+      Connectivity assigned to layer nsd
+      Searching for connectivity for pin layer nl3Term_S
+      Connectivity assigned to layer poly1NoRes
+      Searching for connectivity for pin layer nl3NWTerm_S
+      Connectivity assigned to layer poly1NoRes
+      Searching for connectivity for pin layer nlTerm_S
+      Connectivity assigned to layer poly1NoRes
+      Searching for connectivity for pin layer nl3bbTerm_S
+      Connectivity assigned to layer poly1NoRes
+      Searching for connectivity for pin layer nl3bbNWTerm_S
+      Connectivity assigned to layer poly1NoRes
+      Searching for connectivity for pin layer ny3Term_S
+      Connectivity assigned to layer poly2NoRes
+      Searching for connectivity for pin layer ny3NWTerm_S
+      Connectivity assigned to layer poly2NoRes
+      Searching for connectivity for pin layer nyTerm_S
+      Connectivity assigned to layer poly2NoRes
+      Searching for connectivity for pin layer hy3Term_S
+      Connectivity assigned to layer poly2NoRes
+      Searching for connectivity for pin layer hy3NWTerm_S
+      Connectivity assigned to layer poly2NoRes
+      Searching for connectivity for pin layer hyTerm_S
+      Connectivity assigned to layer poly2NoRes
+      Searching for connectivity for pin layer m1Term
+      Connectivity assigned to layer m1NoRes
+      Searching for connectivity for pin layer m2Term
+      Connectivity assigned to layer m2NoRes
+      Searching for connectivity for pin layer m3Term
+      Connectivity assigned to layer m3NoRes
+      Searching for connectivity for pin layer ppTopCap_S
+      Connectivity assigned to layer poly2NoRes
+      Searching for connectivity for pin layer ppBotCap_S
+      Connectivity assigned to layer poly1NoRes
+      Searching for connectivity for pin layer pipcTopCap_S
+      Connectivity assigned to layer poly2NoRes
+      Searching for connectivity for pin layer pipcBotCap_S
+      Connectivity assigned to layer poly1NoRes
+      Searching for connectivity for pin layer cnDiff_S
+      Connectivity assigned to layer nsd
+      Searching for connectivity for pin layer cpDiff_S
+      Connectivity assigned to layer psd
+      Searching for connectivity for pin layer cpmacDiff_S
+      Connectivity assigned to layer psd
+      Searching for connectivity for pin layer cnmacDiff_S
+      Connectivity assigned to layer nsd
+      Searching for connectivity for pin layer esqMos_S
+      Connectivity assigned to layer poly2NoRes
+      Searching for connectivity for pin layer esqNsd_S
+      Connectivity assigned to layer nsd
+      Searching for connectivity for pin layer esqNwell_S
+      Connectivity assigned to layer nsd
+      Searching for connectivity for pin layer shkAnode_S
+      Connectivity assigned to layer psd
+      Searching for connectivity for pin layer shkCath_S
+      Connectivity assigned to layer nsd
+      Searching for connectivity for pin layer vpbLguCollector_S
+      Connectivity assigned to layer psd
+      Searching for connectivity for pin layer vpbLguBase_S
+      Connectivity assigned to layer nsd
+      Searching for connectivity for pin layer vpbLguEmitter_S
+      Connectivity assigned to layer psd
+      Searching for connectivity for pin layer vpbSmuCollector_S
+      Connectivity assigned to layer psd
+      Searching for connectivity for pin layer vpbSmuBase_S
+      Connectivity assigned to layer nsd
+      Searching for connectivity for pin layer vpbSmuEmitter_S
+      Connectivity assigned to layer psd
+      Searching for connectivity for pin layer pzxtDrain_S
+      Connectivity assigned to layer psd
+      Searching for connectivity for pin layer pzxtSource_S
+      Connectivity assigned to layer psd
+      Searching for connectivity for pin layer pvuDrain_S
+      Connectivity assigned to layer psd
+      Searching for connectivity for pin layer pvuSource_S
+      Connectivity assigned to layer psd
+      Searching for connectivity for pin layer nzxDrain_S
+      Connectivity assigned to layer nsd
+      Searching for connectivity for pin layer nzxSource_S
+      Connectivity assigned to layer nsd
+      Searching for connectivity for pin layer ntSource_S
+      Connectivity assigned to layer nsd
+      Searching for connectivity for pin layer ntDrain_S
+      Connectivity assigned to layer nsd
+      Searching for connectivity for pin layer nvuDrain_S
+      Connectivity assigned to layer nsd
+      Searching for connectivity for pin layer nvuSource_S
+      Connectivity assigned to layer nsd
+      Searching for connectivity for pin layer nextMosS_S
+      Connectivity assigned to layer nsd
+      Searching for connectivity for pin layer nextMosD_S
+WARNING: Pin layer nextMosD_S receives its connectivity from a contact layer nTubTie. This may not be safe!
+      Connectivity assigned to layer ntubNotRes
+      Searching for connectivity for pin layer pextMosSR
+      Connectivity assigned to layer psd
+      Searching for connectivity for pin layer pextMosDR
+      Connectivity assigned to layer psd
+      Searching for connectivity for pin layer pextMosSM
+      Connectivity assigned to layer psd
+      Searching for connectivity for pin layer pextMosDM
+      Connectivity assigned to layer psd
+      Searching for connectivity for pin layer nmosSd_S
+      Connectivity assigned to layer nsd
+      Searching for connectivity for pin layer pmosSd_S
+      Connectivity assigned to layer psd
+      Searching for connectivity for pin layer nwpsubd_psub_S
+      Connectivity assigned to layer psd
+
+XDB created with: Calibre v2014.4_18.13    Wed Nov 5 16:04:06 PST 2014
+
+--- CREATING XREF INFORMATION FROM XDB DATABASE 
+
+Excluded nets:
+    vdd! will be excluded.
+    gnd! will be excluded.
+WARNING: Cannot exclude net LVCC.  Name(s) not found in source.
+
+WARNING: Cannot exclude net LVDD.  Name(s) not found in source.
+
+WARNING: Cannot exclude net AVDD.  Name(s) not found in source.
+
+WARNING: Cannot exclude net VCC.  Name(s) not found in source.
+
+WARNING: Cannot exclude net VDD.  Name(s) not found in source.
+
+WARNING: Cannot exclude net PS.  Name(s) not found in source.
+
+WARNING: Cannot exclude net LVSS.  Name(s) not found in source.
+
+WARNING: Cannot exclude net AVSS.  Name(s) not found in source.
+
+WARNING: Cannot exclude net ASUB.  Name(s) not found in source.
+
+WARNING: Cannot exclude net SUB.  Name(s) not found in source.
+
+WARNING: Cannot exclude net VSS.  Name(s) not found in source.
+
+WARNING: Cannot exclude net GND.  Name(s) not found in source.
+
+WARNING: Cannot exclude net NS.  Name(s) not found in source.
+
+
+
+---  IN-DIE GEOMETRY VARIATION  AFA BEGIN 
+---  IN-DIE GEOMETRY VARIATION  AFA COMPLETE: CPU TIME = 0  REAL TIME = 0 LVHEAP = 141/143/207 MALLOC = 62/62/62
+
+
+---  IN-DIE GEOMETRY VARIATION  AFA BEGIN 
+---  IN-DIE GEOMETRY VARIATION  AFA COMPLETE: CPU TIME = 0  REAL TIME = 0 LVHEAP = 141/143/207 MALLOC = 63/63/63
+-------------------------------------------------------
+
+
+---  CAPACITANCE EXTRACTION Cell:  AFA BEGIN 
+
+Extraction Mode D
+ Empty Layer p2p1Shld
+ Empty Layer poly2NoRes
+ Empty Layer m3NoRes
+   Grid configuration 1:1 = 1 bins
+Net table complete: CPU TIME = 0  REAL TIME = 0 LVHEAP = 77/79/207 MALLOC = 63/63/63
+
+-------  BIN EXTRACTION:
+
+// Extracting bin 1 of 1:
+// ----------------------
+   Data preparation: CPU TIME bin(1) = 0  REAL TIME = 0 LVHEAP = 81/81/207 MALLOC = 65/65/65
+   Extraction: CPU TIME bin(1) = 0 REAL TIME = 0  MALLOC = 66/66/66
+   Bin 1  complete: CPU TIME = 0   REAL TIME = 0 LVHEAP = 80/81/207 MALLOC = 66/66/66
+
+
+-------  TOTAL BINS complete: CPU TIME = 0  REAL TIME = 0 LVHEAP = 78/81/207 MALLOC = 66/66/66 
+
+-------------------------------------------------------
+
+-------  TOP LEVEL EXTRACTION BEGIN:
+   Data preparation: CPU TIME = 0  REAL TIME = 0 LVHEAP = 78/81/207 MALLOC = 66/66/66
+   Extraction: CPU TIME = 0  REAL TIME = 0 LVHEAP = 78/81/207  MALLOC = 66/66/66
+-------  TOP LEVEL EXTRACTION COMPLETED: CPU TIME = 0  REAL TIME = 0 MALLOC = 66/66/66
+
+---  CAPACITANCE EXTRACTION Cell:  AFA COMPLETE: CPU TIME = -1  REAL TIME = 0 LVHEAP = 77/81/207 MALLOC = 66/66/66
+-------------------------------------------------------
+
+
+// Net Extraction Summary:
+// -----------------------
+//
+//       CELL                                              Total Number of Nets          Total Extracted Nets          
+//      ------                                            ----------------------        ----------------------  
+//     AFA                                                         57                            21                            
+//
+// -----------------------
+
+-----------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------
+----- CALIBRE xRC::LUMPED PARASITICS EXTRACTION COMPLETED - Thu Nov 26 16:35:24 2026 -----
+-----------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------
+
+
+  ========================================================================
+                  CALIBRE xRC WARNING / ERROR Summary
+  ------------------------------------------------------------------------
+                        xRC Warnings  =  16
+                          xRC Errors  =  0
+  ========================================================================
+
+--- TOTAL CPU TIME = 0  REAL TIME = 0  LVHEAP = 3/11/207  MALLOC = 57/57/66  ELAPSED TIME = 0
+

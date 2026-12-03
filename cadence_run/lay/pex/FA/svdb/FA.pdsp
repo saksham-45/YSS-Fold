@@ -1,0 +1,63 @@
+* Calibre pushdown separate-properties (back-annotation) data
+***************************************
+*
+* These lvs-actionable properties, indexed by DEVICE element(model) will be kept in the netlist:
+*
+* KEEP_PROP_BEGIN
+* KEEP_PROP C(anmv) area peri l w
+* KEEP_PROP C(apmv) area peri l w
+* KEEP_PROP C(pipc) area peri
+* KEEP_PROP C(pipcnm) area peri l w
+* KEEP_PROP C(pipcpm) area peri l w
+* KEEP_PROP C(pipcxw) area peri
+* KEEP_PROP D(nppwd) a peri
+* KEEP_PROP D(nwpsubd) a peri
+* KEEP_PROP D(ppnwd) a peri
+* KEEP_PROP LDD(lndm12t) l w
+* KEEP_PROP LDD(lndm20) l w
+* KEEP_PROP LDD(lndm20t) l w
+* KEEP_PROP LDD(lpdm12t) l w
+* KEEP_PROP LDD(lpdm20) l w
+* KEEP_PROP LDD(lpdm20t) l w
+* KEEP_PROP LDDN(nenmxr) l w
+* KEEP_PROP LDDP(pepmxr) l w
+* KEEP_PROP M(lndm12dt) l w
+* KEEP_PROP M(lndm20d) l w
+* KEEP_PROP M(lndm20dt) l w
+* KEEP_PROP M(lpdm12dt) l w
+* KEEP_PROP M(lpdm20d) l w
+* KEEP_PROP M(lpdm20dt) l w
+* KEEP_PROP M(undefined) l w
+* KEEP_PROP MN(nenm) l w
+* KEEP_PROP MP(pepm) l w
+* KEEP_PROP Q(vpb20u) a
+* KEEP_PROP Q(vpb4u) a
+* KEEP_PROP R(hipor) l w
+* KEEP_PROP R(hiporxwbb) l w
+* KEEP_PROP R(hiporxwnl) l w
+* KEEP_PROP R(m1r) l w
+* KEEP_PROP R(m2r) l w
+* KEEP_PROP R(m3r) l w
+* KEEP_PROP R(noLabelHiporxx) l w
+* KEEP_PROP R(noLabelPo2rxx) l w
+* KEEP_PROP R(npor) l w
+* KEEP_PROP R(nporxwbb) l w
+* KEEP_PROP R(nporxwnl) l w
+* KEEP_PROP R(nprpw) l w
+* KEEP_PROP R(nprpwbb) l w
+* KEEP_PROP R(nprpwnl) l w
+* KEEP_PROP R(nwrsb) l w
+* KEEP_PROP R(nwrsbbb) l w
+* KEEP_PROP R(nwrsbnl) l w
+* KEEP_PROP R(po2r) l w
+* KEEP_PROP R(po2rxwbb) l w
+* KEEP_PROP R(po2rxwnl) l w
+* KEEP_PROP R(pprnw) l w
+* KEEP_PROP R(pprnwbb) l w
+* KEEP_PROP R(pprnwnl) l w
+* KEEP_PROP_END
+*
+.SUBCKT FA
+* nothing transcripted
+.ENDS
+***************************************
